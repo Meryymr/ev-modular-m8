@@ -1,0 +1,81 @@
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBjbGluaWNhLmNvbSIsImlhdCI6MTc4MTYyOTkzOCwiZXhwIjoxNzgxNjMzNTM4fQ.S7ZgQ77nW3ozS9BLtb7At_EGnhZElz24uh3lw8uLhg0
+
+
+### Prueba de estado del servidor
+GET http://localhost:3000/
+Content-Type: application/json
+
+### Obtener información pública (Acerca de)
+GET http://localhost:3000/api/acerca
+Content-Type: application/json
+
+### Login con datos incorrectos: 
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "invalido@clinica.com",
+    "password": "incorrecta"
+}
+
+### Login exitoso: 
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@clinica.com",
+    "password": "admin123"
+}
+
+### Pacientes SIN TOKEN (Debe dar 401)
+GET http://localhost:3000/api/pacientes
+Content-Type: application/json
+
+### Listar todos los pacientes (CON TOKEN VALIDO)
+GET http://localhost:3000/api/pacientes
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+### Crear un nuevo paciente
+POST http://localhost:3000/api/pacientes
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "nombre": "Esteban Muñoz",
+    "edad": 42,
+    "diagnostico": "Postoperatorio"
+}
+
+### Listar todos los médicos (Privado)
+GET http://localhost:3000/api/medicos
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+### Registrar un nuevo médico
+POST http://localhost:3000/api/medicos
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "nombre": "Dr. Fernando Soto",
+    "especialidad": "Neurología"
+}
+
+### Listar todos los nombres de archivos subidos
+GET http://localhost:3000/api/archivos
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+
+### Subir un archivo PDF válido (Simulación multipart)
+POST http://localhost:3000/api/archivos/subir
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=boundary_separador
+
+--boundary_separador
+Content-Disposition: form-data; name="examen"; filename="mi_examen.pdf"
+Content-Type: application/pdf
+
+< ./mi_examen.pdf
+--boundary_separador--
